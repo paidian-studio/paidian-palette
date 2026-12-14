@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>拍點調色盤 | PAI DIAN PALETTE</title>
+  <!-- v1.2 第 12 項：極簡乾淨標題與分享預覽，避免懸浮或分享抓出雜字 -->
+  <title>拍點調色盤｜PAI DIAN PALETTE</title>
+  <meta name="description" content="" />
+  <meta property="og:title" content="拍點調色盤｜PAI DIAN PALETTE" />
+  <meta property="og:description" content="拍點現在・留點以後" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='11' fill='%23315A78' stroke='%23E5CCA5' stroke-width='2'/%3E%3Crect x='6.5' y='11.5' width='22' height='17' rx='5' fill='none' stroke='%23F5F3EE' stroke-width='2.2'/%3E%3Ccircle cx='17.5' cy='20' r='4.2' fill='none' stroke='%23E5CCA5' stroke-width='2.2'/%3E%3Ccircle cx='17.5' cy='20' r='1.5' fill='%23F5F3EE'/%3E%3Ccircle cx='29.5' cy='11.5' r='2.8' fill='%23E5CCA5'/%3E%3Ccircle cx='33.2' cy='7.8' r='1.4' fill='%23C58F8B'/%3E%3C/svg%3E" />
 
   <!-- 圓潤中文字體與無襯線備援（搭配俊羽圓體 YuPearl 字體名稱） -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,15 +18,7 @@
 
   <style>
     /* ==========================================================================
-       拍點調色盤｜8 色品牌 CIS 色票與暗房介面系統
-       1. 拍點藍 Blue #315A78
-       2. 暖灰白 Cream #F5F3EE
-       3. 墨黑 Ink #2B2B2B
-       4. 霧灰藍 Mist Blue #C7D1D6
-       5. 煙燻玫瑰 Rose #C58F8B
-       6. 鼠尾草綠 Sage #A3B39D
-       7. 暮霧藍 Dusk #8FAABD
-       8. 奶油杏 Butter #E5CCA5
+       拍點調色盤｜8 色品牌 CIS 色票與暗房介面系統（完整保留 v1.1 視覺基準）
     ========================================================================== */
     :root {
       --pd-blue: #315A78;
@@ -337,14 +335,14 @@
     .btn-export:active { transform: scale(0.95); }
 
     /* ==========================================================================
-       2. 多圖縮圖列
+       2. 多圖縮圖列 (含 v1.2 第 8 項多圖批次套用按鈕)
     ========================================================================== */
     .photo-strip {
       height: 60px;
       padding: 6px 12px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
       flex-shrink: 0;
@@ -428,6 +426,21 @@
       opacity: 0;
       cursor: pointer;
     }
+
+    .btn-batch-apply {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(229, 204, 165, 0.45);
+      background-color: rgba(49, 90, 120, 0.55);
+      color: var(--pd-butter);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-batch-apply:active { transform: scale(0.95); }
 
     .btn-clear-all {
       height: 32px;
@@ -563,7 +576,6 @@
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
     }
 
-    /* 中間上方精簡 VIP 預覽提示膠囊 */
     .vip-top-pill {
       position: absolute;
       top: 12px;
@@ -652,7 +664,6 @@
       user-select: none;
     }
 
-    /* 縮放與平移視口容器 */
     .zoom-viewport {
       width: 100%;
       height: 100%;
@@ -663,7 +674,6 @@
       will-change: transform;
     }
 
-    /* 統一基準比例預覽畫布容器 */
     .preview-canvas-wrap {
       position: relative;
       display: inline-flex;
@@ -815,7 +825,6 @@
       cursor: pointer;
     }
 
-    /* 分類膠囊列 */
     .cat-bar {
       margin-bottom: 8px;
       flex-shrink: 0;
@@ -849,7 +858,6 @@
       font-weight: 700;
     }
 
-    /* 濾鏡清單區 */
     .preset-list-wrap {
       display: flex;
       flex-direction: column;
@@ -866,7 +874,6 @@
       overflow-y: hidden;
     }
 
-    /* 匯入 .cube 底部工具列 */
     .cube-footer-bar {
       margin-top: 8px;
       padding-top: 8px;
@@ -937,10 +944,19 @@
     }
 
     .preset-swatch {
+      position: relative;
       width: 100%;
       height: 46px;
       border-radius: 7px;
+      overflow: hidden;
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    .preset-swatch img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .preset-name {
@@ -965,6 +981,7 @@
       font-size: 8px;
       font-weight: 700;
       letter-spacing: 0.04em;
+      z-index: 2;
     }
 
     .badge-vip {
@@ -978,6 +995,7 @@
       color: var(--pd-butter);
       font-size: 8px;
       font-weight: 700;
+      z-index: 2;
     }
 
     .badge-lut {
@@ -990,6 +1008,7 @@
       color: var(--pd-ink);
       font-size: 8px;
       font-weight: 700;
+      z-index: 2;
     }
 
     .btn-del-lut {
@@ -1012,7 +1031,6 @@
       z-index: 3;
     }
 
-    /* 微調與相框分頁（嚴格綁定 photos.length === 0 顯示提示，有照片時隨時可操作） */
     .panel-tab-wrap {
       display: flex;
       flex-direction: column;
@@ -1062,7 +1080,6 @@
       min-height: 0;
     }
 
-    /* 相框分頁 */
     .frame-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1251,6 +1268,7 @@
       font-size: 10px;
       color: var(--pd-mist);
       margin-top: 3px;
+      line-height: 1.35;
     }
     .quality-vip-tag {
       padding: 1px 6px;
@@ -1309,7 +1327,7 @@
 
     .export-savable-img {
       display: block;
-      max-height: 36dvh;
+      max-height: 34dvh;
       max-width: 100%;
       width: auto;
       height: auto;
@@ -1470,17 +1488,19 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .btn-payuni {
+    /* v1.2 第 7 項：PAYUNi 按鈕反灰不可點擊 */
+    .btn-payuni-disabled {
       width: 100%;
       height: 40px;
       margin-top: 8px;
       border-radius: var(--radius-md);
-      border: none;
-      background-color: var(--pd-butter);
-      color: var(--pd-ink);
+      border: 1px solid var(--border-subtle);
+      background-color: rgba(199, 209, 214, 0.12);
+      color: rgba(199, 209, 214, 0.52);
       font-size: 12px;
       font-weight: 700;
-      cursor: pointer;
+      cursor: not-allowed;
+      opacity: 0.7;
     }
 
     /* Toast 提示 */
@@ -1535,7 +1555,6 @@
         max-height: calc(100dvh - 150px);
       }
 
-      /* 電腦版濾鏡選單改為多列網格往下展開＋垂直捲動條 */
       .preset-scroll {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1579,7 +1598,7 @@
 </head>
 <body>
   <!-- ======================================================================
-       品牌進場與大圖載入 Loading 遮罩（#E5CCA5 百分比）
+       品牌進場與大圖載入 Loading 遮罩（#E5CCA5 百分比 + 旋轉光環與漂浮泡泡）
   ====================================================================== -->
   <div id="loadingOverlay" class="loading-overlay" role="status" aria-live="polite">
     <div class="loader-emblem">
@@ -1603,7 +1622,7 @@
   <div class="app-shell">
 
     <!-- ====================================================================
-         頂部導覽列
+         頂部導覽列（v1.2 第 2 項：拍點調色盤 Logo；第 5 項：LINE@ / VIP）
     ==================================================================== -->
     <header class="topbar">
       <div class="brand-group">
@@ -1625,7 +1644,7 @@
       <div class="topbar-actions">
         <button id="btnVipPill" type="button" class="btn-vip-pill">
           <span>✦</span>
-          <span id="vipPillLabel">登入 / VIP</span>
+          <span id="vipPillLabel">LINE@ / VIP</span>
         </button>
 
         <button id="btnOpenExport" type="button" class="btn-export">
@@ -1638,7 +1657,7 @@
     </header>
 
     <!-- ====================================================================
-         多圖縮圖列 (有照片時顯示)
+         多圖縮圖列 (有照片時顯示；v1.2 第 8 項：多張時顯示套用設定至全部)
     ==================================================================== -->
     <div id="photoStrip" class="photo-strip hidden">
       <div id="thumbScroll" class="thumb-scroll no-scrollbar"></div>
@@ -1646,6 +1665,7 @@
         <span>+</span>
         <input id="stripFileInput" type="file" accept="image/*" multiple aria-label="加入更多照片" />
       </label>
+      <button id="btnBatchApply" type="button" class="btn-batch-apply hidden">套用至全部</button>
       <button id="btnClearAll" type="button" class="btn-clear-all">清空全部</button>
     </div>
 
@@ -1657,8 +1677,6 @@
       <!-- 中央暗房舞台 -->
       <section id="dropStage" class="stage">
         <div id="compareBadge" class="compare-badge hidden">原圖對比中</div>
-
-        <!-- 中間上方精簡膠囊提示，不遮擋主體、不跳視窗 -->
         <div id="vipTopPill" class="vip-top-pill hidden">VIP專屬濾鏡預覽</div>
 
         <button id="btnCompareHold" type="button" class="btn-compare-hold hidden">
@@ -1666,14 +1684,12 @@
           <span>按住看原圖</span>
         </button>
 
-        <!-- 左下角輔助縮放工具列 -->
         <div id="zoomToolbar" class="zoom-toolbar hidden">
           <button id="btnZoomOut" type="button" class="zoom-btn" aria-label="縮小">−</button>
           <span id="zoomLabel" class="zoom-label" title="點擊重設為 100%">100%</span>
           <button id="btnZoomIn" type="button" class="zoom-btn" aria-label="放大">＋</button>
         </div>
 
-        <!-- 空狀態選檔卡片 -->
         <label id="emptyCard" class="empty-card">
           <div class="empty-icon-box">
             <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -1688,12 +1704,10 @@
           <input id="emptyFileInput" type="file" accept="image/*" multiple class="empty-file-input" aria-label="點此加入照片開始調色" />
         </label>
 
-        <!-- 支援雙指／滾輪縮放與拖曳平移的畫布視口 -->
         <div id="zoomViewport" class="zoom-viewport hidden">
           <div id="previewCanvasWrap" class="preview-canvas-wrap">
             <canvas id="previewCanvas"></canvas>
 
-            <!-- VIP 專屬濾鏡斜向半透明防截圖浮水印覆蓋層 -->
             <div id="vipWatermarkOverlay" class="vip-watermark-overlay hidden">
               <div class="vip-wm-diagonal">
                 <div class="vip-wm-row">PAIDIAN VIP PREVIEW · 拍點調色盤 VIP 專屬濾鏡預覽 · PAIDIAN VIP PREVIEW</div>
@@ -1716,7 +1730,6 @@
 
           <!-- Tab 1：濾鏡 -->
           <div id="panelFilters" class="preset-list-wrap">
-            <!-- 未載入照片或選取「原圖」時隱藏濾鏡強度 -->
             <div id="intensityWrap" class="slider-row hidden">
               <div class="slider-head">
                 <span class="slider-label">濾鏡強度</span>
@@ -1725,22 +1738,20 @@
               <input id="sliderIntensity" type="range" class="pd-range" min="0" max="100" value="75" />
             </div>
 
-            <!-- 分類列（全部 → 拍點招牌 → 我的濾鏡 → 其餘分類，附水平捲動條） -->
             <div class="cat-bar">
               <div id="catScroll" class="cat-scroll visible-h-scroll"></div>
             </div>
 
-            <!-- 濾鏡卡片列表（手機橫滑／電腦多列網格＋垂直捲動條） -->
             <div id="presetScroll" class="preset-scroll visible-v-scroll"></div>
 
-            <!-- 匯入 .cube 底部工具列 -->
-            <div class="cube-footer-bar">
+            <!-- v1.2 第 11 項：未開通 VIP 前隱藏底部匯入列，開通後顯示 -->
+            <div id="cubeFooterBar" class="cube-footer-bar hidden">
               <span class="cube-footer-hint">匯入的 LUT 自動存於本機「我的濾鏡」</span>
               <div id="cubeBtnMount"></div>
             </div>
           </div>
 
-          <!-- Tab 2：微調（單張照片 × 個別濾鏡獨立記憶；僅無照片時顯示提示） -->
+          <!-- Tab 2：微調 -->
           <div id="panelAdjust" class="panel-tab-wrap hidden">
             <div id="adjustEmptyNotice" class="empty-tab-notice">
               請先加入照片，即可進行細部光影微調
@@ -1893,7 +1904,7 @@
   </div>
 
   <!-- ====================================================================
-       匯出成品視窗
+       匯出成品視窗（v1.2 第 8, 9, 10 項：明確邊長上限、動態裝置原圖上限、批次下載）
   ==================================================================== -->
   <div id="exportModal" class="modal-backdrop hidden">
     <div class="modal-card">
@@ -1909,7 +1920,7 @@
               <span class="quality-name">高畫質</span>
               <span id="dotStandard" style="width: 8px; height: 8px; border-radius: 50%; background: var(--pd-butter);"></span>
             </div>
-            <div class="quality-sub">適合社群分享</div>
+            <div class="quality-sub">最長邊上限 2048px・適合社群分享</div>
           </button>
 
           <button id="btnQOriginal" type="button" class="quality-card">
@@ -1917,7 +1928,7 @@
               <span class="quality-name">原圖畫質</span>
               <span id="tagOriginalVip" class="quality-vip-tag">🔒 VIP</span>
             </div>
-            <div class="quality-sub">VIP・完整細節珍藏</div>
+            <div id="originalQualitySub" class="quality-sub">貼近原圖尺寸・低壓縮珍藏</div>
           </button>
         </div>
       </div>
@@ -1945,26 +1956,29 @@
       <div class="export-footer">
         <div class="export-btn-row">
           <button id="btnDownloadJpg" type="button" class="btn-primary-full">
-            <span>下載 JPG 檔案</span>
+            <span>下載目前照片</span>
           </button>
           <button id="btnSharePhoto" type="button" class="btn-cream-full hidden">
             <span>分享 / 存至相簿</span>
           </button>
         </div>
+        <button id="btnDownloadBatch" type="button" class="btn-cream-full hidden" style="flex: none; width: 100%;">
+          <span id="btnDownloadBatchLabel">批次下載全部照片</span>
+        </button>
         <button id="btnBackEdit" type="button" class="btn-ghost-full">返回繼續編輯</button>
       </div>
     </div>
   </div>
 
   <!-- ====================================================================
-       VIP 解鎖與 LINE 登入抽屜
+       VIP 解鎖與 LINE@ 綁定抽屜（v1.2 第 5, 6, 7 項）
   ==================================================================== -->
   <div id="vipBackdrop" class="modal-backdrop vip-layer hidden">
     <div class="vip-sheet no-scrollbar">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
         <div style="display: flex; align-items: center; gap: 8px;">
           <span style="color: var(--pd-butter); font-size: 16px;">✦</span>
-          <h3 class="modal-title">拍點 VIP 會員與登入</h3>
+          <h3 class="modal-title">拍點 LINE@ 綁定與 VIP 兌換</h3>
         </div>
         <button id="btnCloseVip" type="button" class="btn-close" aria-label="關閉">✕</button>
       </div>
@@ -1973,46 +1987,47 @@
 
       <ul class="vip-benefits">
         <li>✓ 解鎖全部 50 款拍點精選濾鏡無限制儲存（30 款免費 + 20 款 VIP）</li>
-        <li>✓ 原圖畫質輸出（最高 4096px 完整細節珍藏）</li>
+        <li>✓ 原圖畫質輸出（貼近原始尺寸與低壓縮細節珍藏）</li>
         <li>✓ 匯入自訂 .cube 3D LUT 並永久保存於本機「我的濾鏡」</li>
       </ul>
 
       <div class="vip-box">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
           <div>
-            <div id="vipUserName" style="font-size: 13px; font-weight: 700; color: var(--pd-cream);">訪客模式（未登入）</div>
-            <div id="vipUserBadge" style="font-size: 11px; color: var(--pd-mist); margin-top: 2px;">免費體驗版（VIP 濾鏡可無限制預覽試套）</div>
+            <div id="vipUserName" style="font-size: 13px; font-weight: 700; color: var(--pd-cream);">尚未綁定 LINE@</div>
+            <div id="vipUserBadge" style="font-size: 11px; color: var(--pd-mist); margin-top: 2px;">可先試套 VIP 濾鏡，輸入拍點專屬兌換碼即可開通</div>
           </div>
         </div>
         <button id="btnLineLogin" type="button" class="btn-line">
-          <span id="btnLineText">使用 LINE 帳號登入</span>
+          <span id="btnLineText">綁定 / 登入拍點 LINE@</span>
         </button>
       </div>
 
       <div id="vipLockedArea">
+        <!-- v1.2 第 6 項：不顯示預告測試碼文案、大小寫皆可、不鎖兌換上限 -->
         <div class="vip-box">
           <div style="display: flex; justify-content: space-between; font-size: 12px;">
-            <span style="font-weight: 700; color: var(--pd-cream);">拍點客戶專屬序號</span>
-            <span style="font-size: 10px; color: var(--pd-butter);">測試碼：PAIDIAN2026 / VIP</span>
+            <span style="font-weight: 700; color: var(--pd-cream);">拍點專屬兌換碼</span>
           </div>
           <div class="code-row">
-            <input id="vipCodeInput" type="text" class="code-input" placeholder="輸入 PAIDIAN2026 或 VIP" />
+            <input id="vipCodeInput" type="text" class="code-input" placeholder="請輸入專屬兌換碼" autocomplete="off" />
             <button id="btnRedeemCode" type="button" class="btn-redeem">兌換</button>
           </div>
         </div>
 
-        <div class="vip-box" style="border-color: rgba(229, 204, 165, 0.45); background-color: rgba(229, 204, 165, 0.08);">
-          <div style="font-size: 12px; font-weight: 700; color: var(--pd-cream);">升級拍點 VIP 買斷方案</div>
-          <div style="font-size: 11px; color: var(--pd-mist); margin-top: 3px;">一次買斷永久同步，無需月費</div>
-          <button id="btnPayuniUnlock" type="button" class="btn-payuni">PAYUNi NT$120 一次買斷升級（測試）</button>
+        <!-- v1.2 第 7 項：PAYUNi 按鈕反灰不可點擊並標示即將開放 -->
+        <div class="vip-box" style="opacity: 0.85;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--pd-mist);">PAYUNi 線上買斷方案</div>
+          <div style="font-size: 11px; color: var(--pd-mist); opacity: 0.78; margin-top: 3px;">金流審核作業中，目前請先透過拍點 LINE@ 或專屬兌換碼開通</div>
+          <button id="btnPayuniUnlock" type="button" class="btn-payuni-disabled" disabled>PAYUNi 付費解鎖（即將開放）</button>
         </div>
       </div>
 
       <div id="vipUnlockedArea" class="hidden">
         <div class="vip-box" style="border-color: rgba(229, 204, 165, 0.45); background-color: rgba(229, 204, 165, 0.12); font-size: 12px; line-height: 1.5;">
-          ✦ 已開通 <strong>拍點 VIP 會員</strong>！全部濾鏡儲存、.cube 匯入與原圖畫質皆已啟用。
+          ✦ 已開通 <strong>拍點 VIP 會員</strong>！全部濾鏡儲存、「我的濾鏡 (.cube)」與原圖畫質皆已啟用。
         </div>
-        <button id="btnResetFree" type="button" class="btn-ghost-full">恢復免費用戶（測試用）</button>
+        <button id="btnResetFree" type="button" class="btn-ghost-full">恢復一般體驗狀態</button>
       </div>
     </div>
   </div>
@@ -2023,17 +2038,36 @@
   <script>
     /**
      * ==========================================================================
-     * 拍點調色盤 (PAI DIAN PALETTE) — 單檔完整版
-     * - 8 色品牌 CIS 色票與俊羽圓體字體家族
-     * - 完整 50 款濾鏡（＋原圖），含「台灣感性」、「清透水光」、「拍點微光」三稜鏡色散、「微閃 G7」
-     * - 單張照片 × 個別濾鏡獨立微調記憶
-     * - IndexedDB 本機儲存「我的濾鏡」.cube LUT
-     * - WebGL 1.0 著色器 + Canvas 2D 自動降級 + 統一基準等比例相框
+     * 拍點調色盤 (PAI DIAN PALETTE) v1.2 — 完整保留 v1.1 引擎與介面，精準套用 v1.2 12 項調整
      * ==========================================================================
      */
 
+    // 裝置記憶體與輸出能力動態偵測 (v1.2 第 10 項)
+    function getDeviceOriginalCap(maxTexSize) {
+      const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && window.innerWidth < 1024);
+      const mem = navigator.deviceMemory || (isMobile ? 4 : 8);
+      const texLimit = maxTexSize || 4096;
+
+      if (isMobile) {
+        const edge = mem <= 3 ? Math.min(3072, texLimit) : Math.min(4096, texLimit);
+        return {
+          isMobile: true,
+          maxEdge: edge,
+          quality: mem <= 3 ? 0.94 : 0.95,
+          subText: `最長邊上限 ${edge}px・行動裝置記憶體動態最佳化`
+        };
+      }
+      const deskEdge = Math.min(6144, texLimit);
+      return {
+        isMobile: false,
+        maxEdge: deskEdge,
+        quality: 0.96,
+        subText: `貼近原圖（上限 ${deskEdge}px）・桌機低壓縮珍藏`
+      };
+    }
+
     // --------------------------------------------------------------------------
-    // 1. 分類順序（全部 → 拍點招牌 → 我的濾鏡 → 其餘分類）與 50 款濾鏡 (+ 原圖)
+    // 1. 分類與 50 款濾鏡 (+ 原圖)
     // --------------------------------------------------------------------------
     const CATEGORIES = [
       { id: 'all', label: '全部' },
@@ -2829,7 +2863,6 @@
       }
     ];
 
-    // 單張照片 × 個別濾鏡獨立微調記憶資料結構
     function createEmptyFilterState(presetId) {
       const preset = PRESETS.find(x => x.id === presetId);
       const defInt = preset && typeof preset.defaultIntensity === 'number' ? preset.defaultIntensity : 75;
@@ -2846,8 +2879,9 @@
       };
     }
 
+    // v1.2 第 3 項：上傳照片後預設先顯示「原圖」(original)，不預設套用台灣感性
     function createPhotoState() {
-      const initialPreset = 'taiwan_mood';
+      const initialPreset = 'original';
       return {
         activePresetId: initialPreset,
         frame: 'none',
@@ -2859,7 +2893,7 @@
 
     function getActiveFilterSettings(photo) {
       if (!photo) return null;
-      const pid = photo.state.activePresetId || 'taiwan_mood';
+      const pid = photo.state.activePresetId || 'original';
       if (!photo.state.perFilter[pid]) {
         photo.state.perFilter[pid] = createEmptyFilterState(pid);
       }
@@ -2867,7 +2901,7 @@
     }
 
     // --------------------------------------------------------------------------
-    // 2. IndexedDB 本機持久化儲存（我的濾鏡 .cube 永久保留，不回傳伺服器）
+    // 2. IndexedDB 本機持久化儲存（我的濾鏡 .cube）
     // --------------------------------------------------------------------------
     const LUT_DB_NAME = 'PaidianPaletteDB';
     const LUT_STORE_NAME = 'customLuts';
@@ -2968,7 +3002,7 @@
     // --------------------------------------------------------------------------
     // 3. 全域狀態與 Loading 控制器
     // --------------------------------------------------------------------------
-    const AUTH_KEY = 'paidian_palette_vip_v14';
+    const AUTH_KEY = 'paidian_palette_vip_v12';
     const savedAuth = (() => {
       try { return JSON.parse(localStorage.getItem(AUTH_KEY) || 'null'); } catch { return null; }
     })();
@@ -2986,19 +3020,21 @@
       exportFileName: 'PAIDIAN_高畫質.jpg',
       pendingAction: null,
       renderQueued: false,
-      zoom: {
-        scale: 1,
-        tx: 0,
-        ty: 0
-      },
-      auth: savedAuth || { isLoggedIn: false, isVip: false, nickname: '拍點好朋友' }
+      zoom: { scale: 1, tx: 0, ty: 0 },
+      auth: savedAuth || { isLoggedIn: false, isVip: false, nickname: '拍點 LINE@ 會員' }
+    };
+
+    // v1.2 第 4 項：僅快取「目前選中照片」的濾鏡縮圖，切換照片立即重置，不預先全部算圖
+    const activeThumbCache = {
+      photoId: null,
+      urls: {},
+      jobToken: 0
     };
 
     function persistAuth() {
       try { localStorage.setItem(AUTH_KEY, JSON.stringify(state.auth)); } catch { /* ignore */ }
     }
 
-    // DOM 集合
     const el = {
       loadingOverlay: document.getElementById('loadingOverlay'),
       loaderPercent: document.getElementById('loaderPercent'),
@@ -3012,6 +3048,7 @@
       photoStrip: document.getElementById('photoStrip'),
       thumbScroll: document.getElementById('thumbScroll'),
       stripFileInput: document.getElementById('stripFileInput'),
+      btnBatchApply: document.getElementById('btnBatchApply'),
       btnClearAll: document.getElementById('btnClearAll'),
 
       dropStage: document.getElementById('dropStage'),
@@ -3046,6 +3083,7 @@
       sliderIntensity: document.getElementById('sliderIntensity'),
       valIntensity: document.getElementById('valIntensity'),
       catScroll: document.getElementById('catScroll'),
+      cubeFooterBar: document.getElementById('cubeFooterBar'),
       cubeBtnMount: document.getElementById('cubeBtnMount'),
       presetScroll: document.getElementById('presetScroll'),
 
@@ -3076,6 +3114,7 @@
       btnQOriginal: document.getElementById('btnQOriginal'),
       dotStandard: document.getElementById('dotStandard'),
       tagOriginalVip: document.getElementById('tagOriginalVip'),
+      originalQualitySub: document.getElementById('originalQualitySub'),
       exportSpinner: document.getElementById('exportSpinner'),
       exportSpinnerText: document.getElementById('exportSpinnerText'),
       exportPreviewImg: document.getElementById('exportPreviewImg'),
@@ -3083,6 +3122,8 @@
       exportMetaRight: document.getElementById('exportMetaRight'),
       btnDownloadJpg: document.getElementById('btnDownloadJpg'),
       btnSharePhoto: document.getElementById('btnSharePhoto'),
+      btnDownloadBatch: document.getElementById('btnDownloadBatch'),
+      btnDownloadBatchLabel: document.getElementById('btnDownloadBatchLabel'),
       btnBackEdit: document.getElementById('btnBackEdit'),
 
       vipBackdrop: document.getElementById('vipBackdrop'),
@@ -3096,14 +3137,12 @@
       vipUnlockedArea: document.getElementById('vipUnlockedArea'),
       vipCodeInput: document.getElementById('vipCodeInput'),
       btnRedeemCode: document.getElementById('btnRedeemCode'),
-      btnPayuniUnlock: document.getElementById('btnPayuniUnlock'),
       btnResetFree: document.getElementById('btnResetFree'),
       toastWrap: document.getElementById('toastWrap')
     };
 
-    // Loading 動畫控制（僅首次開啟 & 載入大尺寸照片觸發）
     let loaderTimer = null;
-    function showBrandLoader(subText = '正在喚醒拍點暗房與濾鏡引擎...', durationMs = 880) {
+    function showBrandLoader(subText = '正在喚醒拍點暗房與濾鏡引擎...', durationMs = 780) {
       if (loaderTimer) clearInterval(loaderTimer);
       el.loaderSubText.textContent = subText;
       el.loadingOverlay.classList.remove('hidden', 'fade-out');
@@ -3657,7 +3696,7 @@
       constructor(canvas) {
         this.canvas = canvas;
         this.ctx = canvas.getContext('2d');
-        this.maxTextureSize = 2048;
+        this.maxTextureSize = 4096;
       }
       render(source, presetId, fSettings, comparing) {
         const w = source.naturalWidth || source.width;
@@ -3681,29 +3720,6 @@
         this.ctx.filter = `brightness(${b.toFixed(1)}%) contrast(${c.toFixed(1)}%) saturate(${s.toFixed(1)}%) hue-rotate(${hue}deg)`;
         this.ctx.drawImage(source, 0, 0, w, h);
         this.ctx.filter = 'none';
-
-        const g7Strength = (p.g7 || 0) * factor;
-        if (g7Strength > 0.01) {
-          this.ctx.save();
-          const cx = w * 0.5;
-          const cy = h * 0.46;
-          const maxR = Math.max(w, h) * 0.72;
-          const flashGrad = this.ctx.createRadialGradient(cx, cy, maxR * 0.05, cx, cy, maxR);
-          flashGrad.addColorStop(0, `rgba(255, 246, 249, ${(0.28 * g7Strength).toFixed(3)})`);
-          flashGrad.addColorStop(0.55, `rgba(255, 242, 246, ${(0.08 * g7Strength).toFixed(3)})`);
-          flashGrad.addColorStop(1, 'rgba(20, 22, 28, 0)');
-          this.ctx.globalCompositeOperation = 'screen';
-          this.ctx.fillStyle = flashGrad;
-          this.ctx.fillRect(0, 0, w, h);
-
-          const vigGrad = this.ctx.createRadialGradient(cx, cy, maxR * 0.45, cx, cy, maxR * 1.15);
-          vigGrad.addColorStop(0, 'rgba(0, 0, 0, 0)');
-          vigGrad.addColorStop(1, `rgba(18, 20, 26, ${(0.24 * g7Strength).toFixed(3)})`);
-          this.ctx.globalCompositeOperation = 'multiply';
-          this.ctx.fillStyle = vigGrad;
-          this.ctx.fillRect(0, 0, w, h);
-          this.ctx.restore();
-        }
       }
       release() {
         this.canvas.width = 0;
@@ -3712,7 +3728,7 @@
     }
 
     // --------------------------------------------------------------------------
-    // 統一基準比例的相框合成器（預覽與匯出共用）
+    // 統一基準比例的相框合成器
     // --------------------------------------------------------------------------
     function getDateInfo() {
       const d = new Date();
@@ -3796,9 +3812,10 @@
       return outC;
     }
 
-    // 離屏 WebGL 調色畫布 + 螢幕顯示（含統一基準相框）畫布
     const offscreenGradeCanvas = document.createElement('canvas');
+    const thumbGradeCanvas = document.createElement('canvas');
     let previewGrader = null;
+    let thumbGrader = null;
     let exportGrader = null;
     let fallbackNotified = false;
 
@@ -3812,6 +3829,31 @@
         }
         return new Fallback2DGrader(canvas);
       }
+    }
+
+    // v1.2 第 4 項：針對目前選中的照片即時計算可見濾鏡縮圖
+    function computePresetThumbUrl(photo, preset) {
+      if (!photo || !photo.smallThumbCanvas) return null;
+      if (activeThumbCache.photoId !== photo.id) {
+        activeThumbCache.photoId = photo.id;
+        activeThumbCache.urls = {};
+      }
+      if (activeThumbCache.urls[preset.id]) {
+        return activeThumbCache.urls[preset.id];
+      }
+      if (!thumbGrader) {
+        thumbGrader = createGraderForCanvas(thumbGradeCanvas);
+      }
+      const neutralSettings = createEmptyFilterState(preset.id);
+      try {
+        thumbGrader.render(photo.smallThumbCanvas, preset.id, neutralSettings, preset.id === 'original');
+      } catch {
+        thumbGrader = new Fallback2DGrader(thumbGradeCanvas);
+        thumbGrader.render(photo.smallThumbCanvas, preset.id, neutralSettings, preset.id === 'original');
+      }
+      const url = thumbGradeCanvas.toDataURL('image/jpeg', 0.72);
+      activeThumbCache.urls[preset.id] = url;
+      return url;
     }
 
     function updateVipOverlayVisibility() {
@@ -3910,6 +3952,7 @@
       el.btnCompareHold.classList.toggle('hidden', !hasPhoto);
       el.zoomToolbar.classList.toggle('hidden', !hasPhoto);
       el.photoStrip.classList.toggle('hidden', !hasPhoto);
+      el.btnBatchApply.classList.toggle('hidden', state.photos.length <= 1);
 
       el.adjustEmptyNotice.classList.toggle('hidden', hasPhoto);
       el.adjustActiveContent.classList.toggle('hidden', !hasPhoto);
@@ -3923,6 +3966,8 @@
         el.compareBadge.classList.add('hidden');
         el.vipTopPill.classList.add('hidden');
         el.vipWatermarkOverlay.classList.add('hidden');
+        activeThumbCache.photoId = null;
+        activeThumbCache.urls = {};
         resetZoom();
         if (previewGrader) previewGrader.lastSource = null;
       }
@@ -3961,10 +4006,8 @@
           setTimeout(() => {
             try {
               const previewCanvas = scaleImageToCanvas(img, 2048);
-              const thumbC = scaleImageToCanvas(img, 120);
-              const thumbUrl = thumbC.toDataURL('image/jpeg', 0.78);
-              thumbC.width = 0;
-              thumbC.height = 0;
+              const smallThumbCanvas = scaleImageToCanvas(img, 140);
+              const thumbUrl = smallThumbCanvas.toDataURL('image/jpeg', 0.78);
 
               state.photos.push({
                 id: 'img_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -3972,6 +4015,7 @@
                 objectUrl: url,
                 fullImg: img,
                 previewCanvas,
+                smallThumbCanvas,
                 thumbUrl,
                 state: createPhotoState()
               });
@@ -3992,7 +4036,7 @@
               if (state.photos.length > startIdx) {
                 selectPhoto(startIdx);
                 renderThumbStrip();
-                showToast(`已加入 ${state.photos.length - startIdx} 張照片`);
+                showToast(`已加入 ${state.photos.length - startIdx} 張照片（預設顯示原圖）`);
               }
             }
           }, 16);
@@ -4021,6 +4065,13 @@
     function selectPhoto(idx) {
       if (idx < 0 || idx >= state.photos.length) return;
       state.currentIndex = idx;
+      // 切換照片時重置單張縮圖快取，確保只針對目前選中的照片計算 (v1.2 第 4 項)
+      const p = state.photos[idx];
+      if (activeThumbCache.photoId !== p.id) {
+        activeThumbCache.photoId = p.id;
+        activeThumbCache.urls = {};
+        activeThumbCache.jobToken++;
+      }
       resetZoom();
       updateStageUI();
       syncControls();
@@ -4039,6 +4090,7 @@
         state.currentIndex = 0;
         updateStageUI();
         renderThumbStrip();
+        renderPresetList();
         showToast('已移除照片');
         return;
       }
@@ -4052,6 +4104,7 @@
       state.currentIndex = 0;
       updateStageUI();
       renderThumbStrip();
+      renderPresetList();
       showToast('已清空全部照片');
     }
 
@@ -4083,7 +4136,7 @@
     }
 
     // --------------------------------------------------------------------------
-    // 8. .cube LUT 匯入（存入 IndexedDB 並歸類至「我的濾鏡」）
+    // 8. .cube LUT 匯入
     // --------------------------------------------------------------------------
     function handleCubeFiles(fileList) {
       const files = Array.from(fileList || []).filter(f => /\.cube$/i.test(f.name));
@@ -4151,9 +4204,18 @@
       }
     }
 
+    // v1.2 第 11 項：未登入 VIP 前，濾鏡分類「我的濾鏡」不顯示
     function renderCategories() {
       el.catScroll.innerHTML = '';
-      CATEGORIES.forEach(c => {
+      const visibleCats = state.auth.isVip
+        ? CATEGORIES
+        : CATEGORIES.filter(c => c.id !== 'my_luts');
+
+      if (!visibleCats.some(c => c.id === state.activeCategory)) {
+        state.activeCategory = 'all';
+      }
+
+      visibleCats.forEach(c => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'cat-pill' + (state.activeCategory === c.id ? ' active' : '');
@@ -4173,6 +4235,8 @@
     }
 
     function renderCubeButton() {
+      // v1.2 第 11 項：僅 VIP 顯示底部「我的濾鏡」匯入工具列
+      el.cubeFooterBar.classList.toggle('hidden', !state.auth.isVip);
       el.cubeBtnMount.innerHTML = '';
       if (state.auth.isVip) {
         const label = document.createElement('label');
@@ -4190,15 +4254,6 @@
         });
         label.appendChild(inp);
         el.cubeBtnMount.appendChild(label);
-      } else {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn-cube';
-        btn.textContent = '🔒 + 匯入 .cube';
-        btn.addEventListener('click', () => {
-          openVipModal('匯入自訂 .cube 3D LUT 為 VIP 專屬功能，解鎖後即可永久保存至「我的濾鏡」！', { type: 'cube' });
-        });
-        el.cubeBtnMount.appendChild(btn);
       }
     }
 
@@ -4206,7 +4261,9 @@
       el.presetScroll.innerHTML = '';
       let list = [];
       if (state.activeCategory === 'all') {
-        list = PRESETS;
+        list = state.auth.isVip
+          ? PRESETS
+          : PRESETS.filter(p => p.category !== 'my_luts');
       } else if (state.activeCategory === 'my_luts') {
         list = PRESETS.filter(p => p.category === 'my_luts');
         if (!list.length) {
@@ -4217,11 +4274,13 @@
           return;
         }
       } else {
-        list = PRESETS.filter(p => p.id === 'original' || p.category === state.activeCategory);
+        // v1.2 第 1 項：「原圖」只出現在「全部」與「拍點招牌」(original 的 category 為 signature)，其他分類不顯示原圖
+        list = PRESETS.filter(p => p.category === state.activeCategory);
       }
 
       const photo = state.photos[state.currentIndex];
-      const activeId = photo ? photo.state.activePresetId : 'taiwan_mood';
+      const activeId = photo ? photo.state.activePresetId : 'original';
+      const pendingSwatchNodes = [];
 
       list.forEach(preset => {
         const isVipPreset = !!preset.vip;
@@ -4238,11 +4297,23 @@
           badgeHtml = '<span class="badge-lut">LUT</span>';
         }
 
+        const cachedThumb = (photo && activeThumbCache.photoId === photo.id) ? activeThumbCache.urls[preset.id] : null;
+        const swatchInner = cachedThumb
+          ? `<img src="${cachedThumb}" alt="${preset.name}" />`
+          : '';
+
         card.innerHTML = `
-          <div class="preset-swatch" style="background:${preset.swatch};"></div>
+          <div class="preset-swatch" style="background:${preset.swatch};">${swatchInner}</div>
           ${badgeHtml}
           <span class="preset-name">${preset.name}</span>
         `;
+
+        if (photo && !cachedThumb) {
+          pendingSwatchNodes.push({
+            preset,
+            swatchEl: card.querySelector('.preset-swatch')
+          });
+        }
 
         if (preset.isLut && state.activeCategory === 'my_luts') {
           const delBtn = document.createElement('span');
@@ -4255,7 +4326,7 @@
             if (idx > -1) PRESETS.splice(idx, 1);
             await deleteCustomLutFromDB(preset.id);
             if (photo && photo.state.activePresetId === preset.id) {
-              applyPreset('taiwan_mood');
+              applyPreset('original');
             }
             renderCategories();
             renderPresetList();
@@ -4270,6 +4341,30 @@
 
         el.presetScroll.appendChild(card);
       });
+
+      // v1.2 第 4 項：分批非同步為「目前選中照片」套算縮圖，不卡頓畫面
+      if (photo && pendingSwatchNodes.length > 0) {
+        const myToken = ++activeThumbCache.jobToken;
+        let idx = 0;
+        const processBatch = () => {
+          if (activeThumbCache.jobToken !== myToken) return;
+          const current = state.photos[state.currentIndex];
+          if (!current || current.id !== photo.id) return;
+
+          const end = Math.min(idx + 6, pendingSwatchNodes.length);
+          for (; idx < end; idx++) {
+            const item = pendingSwatchNodes[idx];
+            const url = computePresetThumbUrl(photo, item.preset);
+            if (url && item.swatchEl) {
+              item.swatchEl.innerHTML = `<img src="${url}" alt="${item.preset.name}" />`;
+            }
+          }
+          if (idx < pendingSwatchNodes.length) {
+            requestAnimationFrame(processBatch);
+          }
+        };
+        requestAnimationFrame(processBatch);
+      }
     }
 
     function applyPreset(presetId) {
@@ -4323,12 +4418,12 @@
     function updateVipUI() {
       const { isLoggedIn, isVip, nickname } = state.auth;
       el.btnVipPill.classList.toggle('is-vip', isVip);
-      el.vipPillLabel.textContent = isVip ? 'VIP 會員' : '登入 / VIP';
+      el.vipPillLabel.textContent = isVip ? 'VIP 會員' : (isLoggedIn ? 'LINE@ 已綁定' : 'LINE@ / VIP');
 
-      el.vipUserName.textContent = isLoggedIn ? nickname : '訪客模式（未登入）';
-      el.vipUserBadge.textContent = isVip ? '✦ 拍點 VIP 永久會員' : '免費體驗版（VIP 濾鏡可無限制預覽試套）';
+      el.vipUserName.textContent = isLoggedIn ? `已綁定：${nickname}` : '尚未綁定 LINE@';
+      el.vipUserBadge.textContent = isVip ? '✦ 拍點 VIP 會員已開通' : '可先試套 VIP 濾鏡，輸入拍點專屬兌換碼即可開通';
       el.vipUserBadge.style.color = isVip ? 'var(--pd-butter)' : 'var(--pd-mist)';
-      el.btnLineText.textContent = isLoggedIn ? '已登入 LINE（點此登出）' : '使用 LINE 帳號登入';
+      el.btnLineText.textContent = isLoggedIn ? '已綁定拍點 LINE@（點此解除）' : '綁定 / 登入拍點 LINE@';
       el.btnLineLogin.style.backgroundColor = isLoggedIn ? '#3A4149' : 'var(--pd-line)';
 
       el.vipLockedArea.classList.toggle('hidden', isVip);
@@ -4338,6 +4433,7 @@
         state.exportQuality = 'standard';
       }
 
+      renderCategories();
       renderCubeButton();
       renderPresetList();
       updateQualityCardsUI();
@@ -4360,7 +4456,6 @@
     }
 
     function completeVipUnlock(msg) {
-      state.auth.isLoggedIn = true;
       state.auth.isVip = true;
       persistAuth();
       el.vipCodeInput.value = '';
@@ -4373,18 +4468,15 @@
       if (action) {
         closeVipModal();
         if (action.type === 'export_vip_preset') {
-          el.exportModal.classList.remove('hidden');
-          renderExport(state.exportQuality);
+          openExportModalFlow();
         } else if (action.type === 'original' && !el.exportModal.classList.contains('hidden')) {
           renderExport('original');
-        } else if (action.type === 'cube') {
-          showToast('已解鎖！現在可點擊下方「+ 匯入 .cube」載入濾鏡');
         }
       }
     }
 
     // --------------------------------------------------------------------------
-    // 10. 零重整、防爆記憶體 Blob 匯出管線
+    // 10. 零重整、動態裝置上限與多圖批次匯出管線 (v1.2 第 8, 9, 10 項)
     // --------------------------------------------------------------------------
     function updateQualityCardsUI() {
       const isStd = state.exportQuality === 'standard';
@@ -4393,6 +4485,9 @@
 
       el.btnQOriginal.classList.toggle('active-vip', !isStd);
       el.tagOriginalVip.textContent = state.auth.isVip ? '✦ VIP' : '🔒 VIP';
+
+      const cap = getDeviceOriginalCap(previewGrader ? previewGrader.maxTextureSize : 4096);
+      el.originalQualitySub.textContent = cap.subText;
     }
 
     function clearExportBlob() {
@@ -4403,29 +4498,43 @@
       state.exportBlob = null;
     }
 
-    function renderExport(mode) {
+    function openExportModalFlow() {
       const photo = state.photos[state.currentIndex];
-      if (!photo) return;
+      if (!photo) {
+        showToast('請先加入照片喔');
+        return;
+      }
+      const preset = PRESETS.find(p => p.id === photo.state.activePresetId);
+      if (preset && preset.vip && !state.auth.isVip) {
+        openVipModal(`「${preset.name}」為拍點 VIP 專屬濾鏡，輸入兌換碼開通即可儲存！`, { type: 'export_vip_preset' });
+        return;
+      }
+      if (!state.auth.isVip && state.exportQuality === 'original') {
+        state.exportQuality = 'standard';
+      }
 
-      state.exportQuality = mode;
-      updateQualityCardsUI();
+      if (state.photos.length > 1) {
+        el.btnDownloadBatch.classList.remove('hidden');
+        el.btnDownloadBatchLabel.textContent = `批次下載全部 ${state.photos.length} 張照片 (JPG)`;
+      } else {
+        el.btnDownloadBatch.classList.add('hidden');
+      }
 
-      state.isExporting = true;
-      el.exportSpinnerText.textContent = mode === 'original' ? '正在運算原圖畫質...' : '正在運算高畫質成品...';
-      el.exportSpinner.classList.remove('hidden');
+      el.exportModal.classList.remove('hidden');
+      renderExport(state.exportQuality);
+    }
 
-      setTimeout(() => {
+    function renderSinglePhotoToBlob(photo, mode) {
+      return new Promise((resolve, reject) => {
         let srcScaled = null;
         let outC = null;
-
         try {
           if (!exportGrader) {
             exportGrader = createGraderForCanvas(document.createElement('canvas'));
           }
-
-          const maxEdge = mode === 'original'
-            ? Math.min(4096, exportGrader.maxTextureSize || 4096)
-            : 2048;
+          const cap = getDeviceOriginalCap(exportGrader.maxTextureSize || 4096);
+          const maxEdge = mode === 'original' ? cap.maxEdge : 2048;
+          const jpgQ = mode === 'original' ? cap.quality : 0.92;
 
           const presetId = photo.state.activePresetId;
           const fSettings = getActiveFilterSettings(photo);
@@ -4439,63 +4548,121 @@
             exportGrader.render(srcScaled, presetId, fSettings, false);
           }
 
-          const dates = getDateInfo();
           outC = composeFramedCanvas(exportGrader.canvas, photo.state.frame);
-
           const finalW = outC.width;
           const finalH = outC.height;
-          const jpgQ = mode === 'original' ? 0.95 : 0.92;
 
           srcScaled.width = 0;
           srcScaled.height = 0;
           exportGrader.release();
 
           outC.toBlob((blob) => {
-            try {
-              outC.width = 0;
-              outC.height = 0;
-
-              if (!blob) {
-                showToast('圖片編碼失敗，請重試');
-                return;
-              }
-
-              clearExportBlob();
-              const blobUrl = URL.createObjectURL(blob);
-              const qLabel = mode === 'original' ? '原圖畫質' : '高畫質';
-              const fileName = `PAIDIAN_${qLabel}_${dates.compact}.jpg`;
-              const mb = (blob.size / (1024 * 1024)).toFixed(2);
-
-              state.exportBlob = blob;
-              state.exportBlobUrl = blobUrl;
-              state.exportFileName = fileName;
-
-              el.exportPreviewImg.src = blobUrl;
-              el.exportMetaLeft.textContent = `${qLabel} · ${mb} MB`;
-              el.exportMetaRight.textContent = `${finalW} × ${finalH} px`;
-
-              let canShare = false;
-              try {
-                if (navigator.share && navigator.canShare) {
-                  const f = new File([blob], fileName, { type: 'image/jpeg' });
-                  canShare = navigator.canShare({ files: [f] });
-                }
-              } catch { canShare = false; }
-              el.btnSharePhoto.classList.toggle('hidden', !canShare);
-            } finally {
-              state.isExporting = false;
-              el.exportSpinner.classList.add('hidden');
+            outC.width = 0;
+            outC.height = 0;
+            if (!blob) {
+              reject(new Error('圖片編碼失敗'));
+              return;
             }
+            resolve({ blob, width: finalW, height: finalH });
           }, 'image/jpeg', jpgQ);
-        } catch {
+        } catch (err) {
           if (srcScaled) { srcScaled.width = 0; srcScaled.height = 0; }
           if (outC) { outC.width = 0; outC.height = 0; }
           if (exportGrader) exportGrader.release();
+          reject(err);
+        }
+      });
+    }
+
+    function renderExport(mode) {
+      const photo = state.photos[state.currentIndex];
+      if (!photo) return;
+
+      state.exportQuality = mode;
+      updateQualityCardsUI();
+
+      state.isExporting = true;
+      el.exportSpinnerText.textContent = mode === 'original' ? '正在運算原圖畫質...' : '正在運算高畫質成品...';
+      el.exportSpinner.classList.remove('hidden');
+
+      setTimeout(async () => {
+        try {
+          const { blob, width, height } = await renderSinglePhotoToBlob(photo, mode);
+          clearExportBlob();
+          const blobUrl = URL.createObjectURL(blob);
+          const dates = getDateInfo();
+          const qLabel = mode === 'original' ? '原圖畫質' : '高畫質';
+          const baseName = (photo.name || 'photo').replace(/\.[^/.]+$/, '');
+          const fileName = `PAIDIAN_${baseName}_${qLabel}_${dates.compact}.jpg`;
+          const mb = (blob.size / (1024 * 1024)).toFixed(2);
+
+          state.exportBlob = blob;
+          state.exportBlobUrl = blobUrl;
+          state.exportFileName = fileName;
+
+          el.exportPreviewImg.src = blobUrl;
+          el.exportMetaLeft.textContent = `${qLabel} · ${mb} MB`;
+          el.exportMetaRight.textContent = `${width} × ${height} px`;
+
+          let canShare = false;
+          try {
+            if (navigator.share && navigator.canShare) {
+              const f = new File([blob], fileName, { type: 'image/jpeg' });
+              canShare = navigator.canShare({ files: [f] });
+            }
+          } catch { canShare = false; }
+          el.btnSharePhoto.classList.toggle('hidden', !canShare);
+        } catch {
+          showToast('輸出失敗，請再試一次');
+        } finally {
           state.isExporting = false;
           el.exportSpinner.classList.add('hidden');
-          showToast('輸出失敗，請再試一次');
         }
-      }, 45);
+      }, 40);
+    }
+
+    async function runBatchDownload() {
+      if (state.isExporting || state.photos.length <= 1) return;
+
+      // 檢查是否包含未解鎖 VIP 濾鏡
+      const hasLockedVip = state.photos.some(p => {
+        const preset = PRESETS.find(x => x.id === p.state.activePresetId);
+        return preset && preset.vip && !state.auth.isVip;
+      });
+      if (hasLockedVip) {
+        openVipModal('部分照片套用了 VIP 專屬濾鏡，請先輸入兌換碼解鎖後再批次下載！', { type: 'export_vip_preset' });
+        return;
+      }
+
+      state.isExporting = true;
+      el.exportSpinner.classList.remove('hidden');
+      const dates = getDateInfo();
+      const qLabel = state.exportQuality === 'original' ? '原圖畫質' : '高畫質';
+
+      try {
+        for (let i = 0; i < state.photos.length; i++) {
+          const p = state.photos[i];
+          el.exportSpinnerText.textContent = `正在批次輸出 (${i + 1} / ${state.photos.length})...`;
+          const { blob } = await renderSinglePhotoToBlob(p, state.exportQuality);
+          const url = URL.createObjectURL(blob);
+          const baseName = (p.name || `photo_${i + 1}`).replace(/\.[^/.]+$/, '');
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `PAIDIAN_${baseName}_${qLabel}_${dates.compact}.jpg`;
+          a.rel = 'noopener';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          await new Promise(r => setTimeout(r, 260));
+        }
+        showToast(`已完成全部 ${state.photos.length} 張照片批次下載！`);
+      } catch {
+        showToast('批次下載過程發生中斷，請再試一次');
+      } finally {
+        state.isExporting = false;
+        el.exportSpinner.classList.add('hidden');
+      }
     }
 
     // --------------------------------------------------------------------------
@@ -4514,7 +4681,7 @@
     }
 
     // --------------------------------------------------------------------------
-    // 12. 事件綁定（含雙指捏合／滾輪縮放、平移、長按對比與存檔 VIP 攔截）
+    // 12. 事件綁定
     // --------------------------------------------------------------------------
     function bindZoomAndGestures() {
       el.btnZoomIn.addEventListener('click', () => setZoomLevel(state.zoom.scale + 0.5));
@@ -4623,8 +4790,25 @@
         }
       });
 
-      el.btnClearAll.addEventListener('click', clearAllPhotos);
+      // v1.2 第 8 項：一鍵將目前照片的濾鏡、微調與相框批次套用至全部照片
+      el.btnBatchApply.addEventListener('click', () => {
+        const src = state.photos[state.currentIndex];
+        if (!src || state.photos.length <= 1) return;
+        const pid = src.state.activePresetId;
+        const srcSettings = { ...getActiveFilterSettings(src) };
+        const srcFrame = src.state.frame;
+        const preset = PRESETS.find(x => x.id === pid);
 
+        state.photos.forEach((p, idx) => {
+          if (idx === state.currentIndex) return;
+          p.state.activePresetId = pid;
+          p.state.frame = srcFrame;
+          p.state.perFilter[pid] = { ...srcSettings };
+        });
+        showToast(`已將「${preset ? preset.name : '目前設定'}」套用至全部 ${state.photos.length} 張照片`);
+      });
+
+      el.btnClearAll.addEventListener('click', clearAllPhotos);
       el.dockBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
 
       const bindRange = (input, valNode, key, fmt) => {
@@ -4707,23 +4891,7 @@
       window.addEventListener('pointerup', endCompare);
       window.addEventListener('pointercancel', endCompare);
 
-      el.btnOpenExport.addEventListener('click', () => {
-        const photo = state.photos[state.currentIndex];
-        if (!photo) {
-          showToast('請先加入照片喔');
-          return;
-        }
-        const preset = PRESETS.find(p => p.id === photo.state.activePresetId);
-        if (preset && preset.vip && !state.auth.isVip) {
-          openVipModal(`「${preset.name}」為拍點 VIP 專屬濾鏡，開通 VIP 即可儲存高畫質成品！`, { type: 'export_vip_preset' });
-          return;
-        }
-        if (!state.auth.isVip && state.exportQuality === 'original') {
-          state.exportQuality = 'standard';
-        }
-        el.exportModal.classList.remove('hidden');
-        renderExport(state.exportQuality);
-      });
+      el.btnOpenExport.addEventListener('click', openExportModalFlow);
 
       el.btnQStandard.addEventListener('click', () => {
         if (state.isExporting || state.exportQuality === 'standard') return;
@@ -4733,7 +4901,7 @@
       el.btnQOriginal.addEventListener('click', () => {
         if (state.isExporting) return;
         if (!state.auth.isVip) {
-          openVipModal('「原圖畫質（最高 4096px）」為 VIP 專屬權益，解鎖後將自動為您輸出！', { type: 'original' });
+          openVipModal('「原圖畫質」為 VIP 專屬權益，輸入專屬兌換碼解鎖後即可輸出！', { type: 'original' });
           return;
         }
         if (state.exportQuality === 'original') return;
@@ -4758,6 +4926,8 @@
           showToast('請長按上方照片即可存入相簿');
         }
       });
+
+      el.btnDownloadBatch.addEventListener('click', runBatchDownload);
 
       el.btnSharePhoto.addEventListener('click', async () => {
         if (!state.exportBlob) return;
@@ -4785,20 +4955,21 @@
         state.auth.isLoggedIn = !state.auth.isLoggedIn;
         persistAuth();
         updateVipUI();
-        showToast(state.auth.isLoggedIn ? '已使用 LINE 帳號登入' : '已登出 LINE 帳號');
+        showToast(state.auth.isLoggedIn ? '已綁定拍點 LINE@ 帳號狀態' : '已解除拍點 LINE@ 綁定');
       });
 
-      el.btnRedeemCode.addEventListener('click', () => {
+      // v1.2 第 6 項：兌換碼 PDPVIP（大小寫皆可、不鎖次數上限）
+      const submitCode = () => {
         const code = (el.vipCodeInput.value || '').trim().toUpperCase();
-        if (code === 'PAIDIAN2026' || code === 'VIP') {
-          completeVipUnlock('🎉 序號兌換成功！已解鎖拍點 VIP');
+        if (code === 'PDPVIP') {
+          completeVipUnlock('✦ 兌換成功！已解鎖拍點 VIP 全部 50 款濾鏡與原圖畫質');
         } else {
-          showToast('序號無效，請輸入 PAIDIAN2026 或 VIP');
+          showToast('兌換碼無效，請確認後再試一次');
         }
-      });
-
-      el.btnPayuniUnlock.addEventListener('click', () => {
-        completeVipUnlock('🎉 PAYUNi 測試買斷完成！已解鎖拍點 VIP');
+      };
+      el.btnRedeemCode.addEventListener('click', submitCode);
+      el.vipCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') submitCode();
       });
 
       el.btnResetFree.addEventListener('click', () => {
@@ -4807,17 +4978,16 @@
         state.exportQuality = 'standard';
         persistAuth();
         updateVipUI();
-        showToast('已恢復為免費用戶（測試用）');
+        showToast('已恢復為一般體驗狀態');
       });
 
       bindZoomAndGestures();
     }
 
     async function init() {
-      showBrandLoader('正在喚醒拍點暗房與濾鏡引擎...', 850);
+      showBrandLoader('正在喚醒拍點暗房與濾鏡引擎...', 780);
 
       previewGrader = createGraderForCanvas(offscreenGradeCanvas);
-
       await loadCustomLutsFromDB();
 
       switchTab('filters');
@@ -4828,10 +4998,14 @@
 
       setTimeout(() => {
         hideBrandLoader();
-      }, 880);
+      }, 820);
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
