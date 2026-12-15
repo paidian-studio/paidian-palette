@@ -4,16 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>拍點調色盤｜PAI DIAN PALETTE</title>
-  <meta name="description" content="用 30 款拍點原創濾鏡，把日常調成你喜歡的顏色。拍點現在・留點以後。" />
+  <meta name="description" content="用 32 款拍點原創濾鏡，把日常調成你喜歡的顏色。拍點現在・留點以後。" />
   <meta property="og:title" content="拍點調色盤｜PAI DIAN PALETTE" />
-  <meta property="og:description" content="用 30 款拍點原創濾鏡，把日常調成你喜歡的顏色。拍點現在・留點以後。" />
+  <meta property="og:description" content="用 32 款拍點原創濾鏡，把日常調成你喜歡的顏色。拍點現在・留點以後。" />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#315A78" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='2' y='2' width='32' height='32' rx='9' fill='%23315A78' stroke='%23F5F3EE' stroke-width='1.6'/%3E%3Crect x='8' y='12' width='17' height='13' rx='3.2' stroke='%23F5F3EE' stroke-width='1.6'/%3E%3Ccircle cx='16.5' cy='18.5' r='3.4' stroke='%23E5CCA5' stroke-width='1.6'/%3E%3Ccircle cx='26.5' cy='8.5' r='2.1' fill='%23E5CCA5'/%3E%3Ccircle cx='29.2' cy='12.5' r='1.5' fill='%23C58F8B'/%3E%3Ccircle cx='23.2' cy='6.8' r='1.3' fill='%23A3B39D'/%3E%3C/svg%3E" />
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none'%3E%3Crect x='2' y='2' width='32' height='32' rx='9' fill='%23315A78' stroke='%23F5F3EE' stroke-width='1.6'/%3E%3Crect x='8' y='12' width='17' height='13' rx='3.2' stroke='%23F5F3EE' stroke-width='1.6'/%3E%3Ccircle cx='16.5' cy='18.5' r='3.4' stroke='%23E5CCA5' stroke-width='1.6'/%3E%3Ccircle cx='26.5' cy='8.5' r='2.1' fill='%23E5CCA5'/%3E%3Ccircle cx='29.2' cy='12.5' r='1.5' fill='%23C58F8B'/%3E%3Ccircle cx='23.2' cy='6.8' r='1.3' fill='%23A3B39D'/%3E%3C/svg%3E" />
   <style>
     /* =========================================================
-       拍點調色盤 PAI DIAN PALETTE — v1.3.5 8-Color CIS Design Tokens
+       拍點調色盤 PAI DIAN PALETTE — v1.3.6 8-Color CIS Design Tokens
        ========================================================= */
     :root {
       --pd-blue: #315A78;
@@ -172,26 +172,27 @@
 
     /* Top Header */
     .top-bar {
-      height: 54px;
-      padding: 0 12px;
+      height: 52px;
+      padding: 0 8px;
       background: var(--pd-blue);
       border-bottom: 1px solid rgba(245, 243, 238, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
       z-index: 30;
     }
     .brand-box {
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 6px;
       min-width: 0;
+      flex-shrink: 1;
     }
     .brand-svg {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       flex-shrink: 0;
     }
     .brand-text {
@@ -199,15 +200,17 @@
       flex-direction: column;
       line-height: 1.15;
       min-width: 0;
+      overflow: hidden;
     }
     .brand-zh {
-      font-size: 14.5px;
+      font-size: 13.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.04em;
       color: var(--pd-warm-white);
       white-space: nowrap;
     }
     .brand-en {
+      display: none;
       font-size: 9px;
       letter-spacing: 0.14em;
       color: var(--pd-fog);
@@ -218,17 +221,17 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
     .icon-help-btn {
-      width: 32px;
-      height: 32px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: rgba(245, 243, 238, 0.1);
       border: 1px solid rgba(245, 243, 238, 0.22);
       color: var(--pd-warm-white);
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
@@ -240,18 +243,18 @@
     }
 
     .vip-pill-btn {
-      height: 32px;
-      padding: 0 11px;
+      height: 28px;
+      padding: 0 8px;
       border-radius: var(--radius-pill);
       background: rgba(229, 204, 165, 0.14);
       border: 1px solid rgba(229, 204, 165, 0.55);
       color: var(--pd-cream);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       transition: background 0.16s;
     }
     .vip-pill-btn.active {
@@ -261,13 +264,13 @@
 
     .file-trigger-btn {
       position: relative;
-      height: 32px;
-      padding: 0 12px;
+      height: 28px;
+      padding: 0 9px;
       border-radius: var(--radius-pill);
       background: rgba(245, 243, 238, 0.14);
       border: 1px solid rgba(245, 243, 238, 0.25);
       color: var(--pd-warm-white);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 600;
       white-space: nowrap;
       display: inline-flex;
@@ -291,12 +294,12 @@
     }
 
     .save-btn {
-      height: 32px;
-      padding: 0 14px;
+      height: 28px;
+      padding: 0 11px;
       border-radius: var(--radius-pill);
       background: var(--pd-cream);
       color: #1D2C38;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       display: inline-flex;
@@ -382,12 +385,11 @@
       display: block;
     }
 
-    /* Top-center VIP Preview Pill (never blocks subject) */
+    /* VIP Preview Pill (Mobile: Top-Left to avoid Compare button; Desktop: Top-Center) */
     .vip-watermark-layer {
       position: absolute;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
+      top: 10px;
+      left: 10px;
       z-index: 18;
       pointer-events: none;
       opacity: 0;
@@ -397,14 +399,14 @@
       opacity: 1;
     }
     .vip-preview-pill {
-      padding: 5px 13px;
+      padding: 5px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(24, 34, 42, 0.82);
+      background: rgba(24, 34, 42, 0.84);
       border: 1px solid rgba(229, 204, 165, 0.65);
       color: var(--pd-cream);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
       backdrop-filter: blur(6px);
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -413,23 +415,23 @@
     /* Stage Floating Controls */
     .stage-top-right {
       position: absolute;
-      top: 12px;
-      right: 12px;
+      top: 10px;
+      right: 10px;
       display: none;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       z-index: 20;
     }
     .stage-top-right.visible {
       display: flex;
     }
     .stage-pill-btn {
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: var(--radius-pill);
       background: rgba(26, 30, 34, 0.78);
       border: 1px solid rgba(245, 243, 238, 0.2);
       color: var(--pd-warm-white);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       backdrop-filter: blur(6px);
       transition: background 0.15s, border-color 0.15s;
@@ -653,9 +655,13 @@
       border-top: 1px solid rgba(245, 243, 238, 0.14);
       display: flex;
       flex-direction: column;
-      height: 296px;
+      height: 298px;
       flex-shrink: 0;
       z-index: 25;
+      transition: height 0.18s ease;
+    }
+    .control-panel.has-cube-bar {
+      height: 338px;
     }
 
     .panel-content {
@@ -810,46 +816,49 @@
       box-shadow: 0 0 0 6px rgba(229, 204, 165, 0.25);
     }
 
-    /* Category Pills (Hidden Native Scrollbar + Edge Fade & Scroll Arrows) */
+    /* Category Pills (Hidden Native Scrollbar + Independent Side Arrows, Zero Overlap) */
     .cat-bar-wrap {
-      position: relative;
       display: flex;
       align-items: center;
+      gap: 4px;
       margin-bottom: 8px;
       flex-shrink: 0;
     }
-    .cat-bar-wrap::before,
-    .cat-bar-wrap::after {
+    .cat-bar-scrollbox {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .cat-bar-scrollbox::before,
+    .cat-bar-scrollbox::after {
       content: "";
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 34px;
+      width: 16px;
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.2s;
       z-index: 2;
     }
-    .cat-bar-wrap::before {
+    .cat-bar-scrollbox::before {
       left: 0;
-      background: linear-gradient(90deg, var(--pd-blue) 28%, rgba(49, 90, 120, 0));
+      background: linear-gradient(90deg, var(--pd-blue) 15%, rgba(49, 90, 120, 0));
     }
-    .cat-bar-wrap::after {
+    .cat-bar-scrollbox::after {
       right: 0;
-      background: linear-gradient(270deg, var(--pd-blue) 28%, rgba(49, 90, 120, 0));
+      background: linear-gradient(270deg, var(--pd-blue) 15%, rgba(49, 90, 120, 0));
     }
-    .cat-bar-wrap.can-scroll-left::before { opacity: 1; }
-    .cat-bar-wrap.can-scroll-right::after { opacity: 1; }
+    .cat-bar-wrap.can-scroll-left .cat-bar-scrollbox::before { opacity: 1; }
+    .cat-bar-wrap.can-scroll-right .cat-bar-scrollbox::after { opacity: 1; }
 
     .cat-scroll-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
       width: 24px;
       height: 24px;
       border-radius: 50%;
       background: rgba(28, 54, 73, 0.92);
-      border: 1px solid rgba(229, 204, 165, 0.48);
+      border: 1px solid rgba(229, 204, 165, 0.45);
       color: var(--pd-cream);
       font-size: 13px;
       font-weight: 700;
@@ -857,21 +866,20 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s, background 0.16s;
-      z-index: 3;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+      transition: opacity 0.18s, background 0.16s;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.28);
     }
-    .cat-scroll-btn:hover {
+    .cat-scroll-btn:hover:not(:disabled) {
       background: var(--pd-blue-deep);
     }
-    .cat-scroll-btn.left { left: 0; }
-    .cat-scroll-btn.right { right: 0; }
-    .cat-bar-wrap.can-scroll-left .cat-scroll-btn.left,
-    .cat-bar-wrap.can-scroll-right .cat-scroll-btn.right {
-      opacity: 1;
-      pointer-events: auto;
+    .cat-scroll-btn:disabled {
+      opacity: 0.28;
+      cursor: default;
+      pointer-events: none;
+    }
+    .cat-bar-wrap.no-overflow .cat-scroll-btn {
+      display: none;
     }
 
     .cat-bar {
@@ -919,13 +927,13 @@
     /* Preset Grid / Row */
     .preset-list {
       flex: 1;
-      min-height: 0;
+      min-height: 112px;
       display: flex;
       align-items: flex-start;
       gap: 9px;
       overflow-x: auto;
       overflow-y: hidden;
-      padding: 2px 2px 8px;
+      padding: 2px 2px 6px;
       scrollbar-width: thin;
       scrollbar-color: rgba(229, 204, 165, 0.45) transparent;
     }
@@ -956,7 +964,7 @@
 
     .preset-thumb {
       width: 100%;
-      height: 82px;
+      height: 78px;
       position: relative;
       overflow: hidden;
       background: #1F2B34;
@@ -1027,8 +1035,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-top: 6px;
-      padding: 7px 10px;
+      margin-top: 4px;
+      padding: 6px 10px;
       border-radius: var(--radius-sm);
       background: rgba(28, 54, 73, 0.75);
       border: 1px solid rgba(229, 204, 165, 0.28);
@@ -1191,16 +1199,80 @@
        Desktop Responsive Layout (>= 768px)
        ========================================================= */
     @media (min-width: 768px) {
+      .top-bar {
+        height: 54px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+      .brand-box {
+        gap: 9px;
+      }
+      .brand-svg {
+        width: 32px;
+        height: 32px;
+      }
+      .brand-zh {
+        font-size: 14.5px;
+        letter-spacing: 0.08em;
+      }
+      .brand-en {
+        display: block;
+      }
+      .top-actions {
+        gap: 6px;
+      }
+      .icon-help-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 13px;
+      }
+      .vip-pill-btn {
+        height: 32px;
+        padding: 0 11px;
+        font-size: 11.5px;
+        gap: 4px;
+      }
+      .file-trigger-btn {
+        height: 32px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+      .save-btn {
+        height: 32px;
+        padding: 0 14px;
+        font-size: 12px;
+      }
+      .vip-watermark-layer {
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      .vip-preview-pill {
+        padding: 5px 13px;
+        font-size: 11.5px;
+        letter-spacing: 0.05em;
+      }
+      .stage-top-right {
+        top: 12px;
+        right: 12px;
+        gap: 6px;
+      }
+      .stage-pill-btn {
+        padding: 6px 12px;
+        font-size: 11.5px;
+      }
       .workspace {
         flex-direction: row;
       }
-      .control-panel {
+      .control-panel,
+      .control-panel.has-cube-bar {
         width: 370px;
         height: 100%;
         border-top: none;
         border-left: 1px solid rgba(245, 243, 238, 0.14);
       }
       .preset-list {
+        min-height: 0;
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         grid-auto-rows: max-content;
@@ -1228,7 +1300,8 @@
     }
 
     @media (min-width: 1280px) {
-      .control-panel {
+      .control-panel,
+      .control-panel.has-cube-bar {
         width: 420px;
       }
       .preset-list {
@@ -1592,6 +1665,23 @@
     .toast-action-btn:active {
       transform: scale(0.95);
     }
+    .toast-close-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(245, 243, 238, 0.12);
+      color: var(--pd-fog);
+      font-size: 13px;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .toast-close-btn:hover {
+      background: rgba(245, 243, 238, 0.22);
+      color: var(--pd-warm-white);
+    }
   </style>
 </head>
 <body>
@@ -1658,7 +1748,7 @@
       <!-- Darkroom Stage Column -->
       <section class="stage-column">
         <div id="canvasStage" class="canvas-stage">
-          <!-- VIP Top-Center Pill -->
+          <!-- VIP Pill -->
           <div id="vipWatermarkLayer" class="vip-watermark-layer">
             <div class="vip-preview-pill">✦ VIP 專屬預覽</div>
           </div>
@@ -1691,7 +1781,7 @@
                 <span>照片全程留在你的裝置<br />絕不上傳雲端或伺服器</span>
               </div>
               <span class="empty-cta">選取照片</span>
-              <p class="empty-sub">支援多張選取或拖曳圖片至此・30 款拍點精選濾鏡</p>
+              <p id="emptySubText" class="empty-sub">支援多張選取或拖曳圖片至此・32 款拍點精選濾鏡</p>
               <input id="emptyFileInput" type="file" accept="image/*" multiple title=" " />
             </label>
           </div>
@@ -1720,7 +1810,9 @@
 
             <div id="catBarWrap" class="cat-bar-wrap">
               <button id="catScrollLeftBtn" type="button" class="cat-scroll-btn left" aria-label="向左捲動分類">‹</button>
-              <div id="catBar" class="cat-bar"></div>
+              <div class="cat-bar-scrollbox">
+                <div id="catBar" class="cat-bar"></div>
+              </div>
               <button id="catScrollRightBtn" type="button" class="cat-scroll-btn right" aria-label="向右捲動分類">›</button>
             </div>
 
@@ -1781,7 +1873,7 @@
             所有算圖都在瀏覽器本機完成，照片絕不會上傳到雲端或伺服器，請安心使用。
           </div>
           <div class="guide-item">
-            <strong>🎨 30 款拍點精選濾鏡 × 12 款質感相框</strong>
+            <strong id="onboardingCatalogTitle">🎨 32 款拍點精選濾鏡 × 12 款質感相框</strong>
             匯入照片後先保留原圖，點選濾鏡即時看效果；VIP 濾鏡與相框皆可自由預覽試套。
           </div>
           <div class="guide-item">
@@ -1829,8 +1921,8 @@
       </div>
       <div class="modal-body">
         <ul class="vip-perks">
-          <li>解鎖全部 30 款拍點濾鏡無浮水印輸出（免費 18 款＋VIP 12 款）</li>
-          <li>解鎖全部 12 款拍點相框無浮水印輸出（免費 5 款＋VIP 7 款）</li>
+          <li id="vipPerksFilterItem">解鎖全部 32 款拍點濾鏡無浮水印輸出（免費 21 款＋VIP 11 款）</li>
+          <li id="vipPerksFrameItem">解鎖全部 12 款拍點相框無浮水印輸出（免費 5 款＋VIP 7 款）</li>
           <li>開放「高解析珍藏」輸出（無相框保留原圖解析度）</li>
           <li>開放匯入自訂 .cube 3D LUT 並永久保存於本機「我的濾鏡」</li>
         </ul>
@@ -1917,7 +2009,7 @@
       /* =========================================================
          1. Environment & Constants
          ========================================================= */
-      const APP_VERSION = 'v1.3.5';
+      const APP_VERSION = 'v1.3.6';
       const IS_IOS = /iP(hone|ad|od)/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
       const IS_MOBILE = window.innerWidth < 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
       const IS_LINE_BROWSER = /Line\//i.test(navigator.userAgent);
@@ -1933,7 +2025,7 @@
       const IDB_STORE = 'customLuts';
 
       /* =========================================================
-         2. Curated 30 Presets (Free 18 + VIP 12) + Original
+         2. Curated 32 Presets (Free 21 + VIP 11) + Original
          ========================================================= */
       const PRESETS = [
         {
@@ -2201,6 +2293,7 @@
       const paneFilters = $('paneFilters');
       const paneAdjust = $('paneAdjust');
       const paneFrames = $('paneFrames');
+      const controlPanel = document.querySelector('.control-panel');
       const intensityRow = $('intensityRow');
       const intensityLabel = $('intensityLabel');
       const intensitySliderEl = $('intensitySlider');
@@ -2221,6 +2314,10 @@
       const closeOnboardingX = $('closeOnboardingX');
       const onboardingConfirmBtn = $('onboardingConfirmBtn');
       const onboardingVersion = $('onboardingVersion');
+      const emptySubText = $('emptySubText');
+      const onboardingCatalogTitle = $('onboardingCatalogTitle');
+      const vipPerksFilterItem = $('vipPerksFilterItem');
+      const vipPerksFrameItem = $('vipPerksFrameItem');
 
       const confirmApplyAllModal = $('confirmApplyAllModal');
       const closeConfirmApplyAllX = $('closeConfirmApplyAllX');
@@ -2264,8 +2361,23 @@
       }
 
       let toastTimer = null;
-      function showToast(msg, duration = 2400, action = null) {
+      function hideToast() {
+        clearTimeout(toastTimer);
+        toastEl.classList.remove('show');
+        delete toastEl.dataset.persistent;
+      }
+
+      function dismissPersistentToast() {
+        if (toastEl.dataset.persistent === '1') {
+          hideToast();
+        }
+      }
+
+      function showToast(msg, duration = 2400, action = null, options = {}) {
+        const isPersistent = Boolean(options && options.persistent);
         toastEl.innerHTML = '';
+        toastEl.dataset.persistent = isPersistent ? '1' : '0';
+
         const span = document.createElement('span');
         span.className = 'toast-text';
         span.textContent = msg;
@@ -2277,21 +2389,56 @@
           btn.className = 'toast-action-btn';
           btn.textContent = action.label;
           btn.addEventListener('click', () => {
-            clearTimeout(toastTimer);
-            toastEl.classList.remove('show');
+            hideToast();
             action.onClick();
           });
           toastEl.appendChild(btn);
         }
 
+        if (isPersistent) {
+          const closeBtn = document.createElement('button');
+          closeBtn.type = 'button';
+          closeBtn.className = 'toast-close-btn';
+          closeBtn.textContent = '×';
+          closeBtn.setAttribute('aria-label', '關閉提示');
+          closeBtn.addEventListener('click', hideToast);
+          toastEl.appendChild(closeBtn);
+        }
+
         toastEl.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastEl.classList.remove('show'), duration);
+        if (!isPersistent && duration > 0) {
+          toastTimer = setTimeout(hideToast, duration);
+        }
+      }
+
+      function syncDynamicCatalogCounts() {
+        const builtInFilters = PRESETS.filter(p => p.id !== 'original');
+        const totalFilters = builtInFilters.length;
+        const vipFilters = builtInFilters.filter(p => p.vip).length;
+        const freeFilters = totalFilters - vipFilters;
+
+        const builtInFrames = FRAMES.filter(f => f.id !== 'none');
+        const totalFrames = builtInFrames.length;
+        const vipFrames = builtInFrames.filter(f => f.vip).length;
+        const freeFrames = totalFrames - vipFrames;
+
+        if (emptySubText) {
+          emptySubText.textContent = `支援多張選取或拖曳圖片至此・${totalFilters} 款拍點精選濾鏡`;
+        }
+        if (onboardingCatalogTitle) {
+          onboardingCatalogTitle.textContent = `🎨 ${totalFilters} 款拍點精選濾鏡 × ${totalFrames} 款質感相框`;
+        }
+        if (vipPerksFilterItem) {
+          vipPerksFilterItem.textContent = `解鎖全部 ${totalFilters} 款拍點濾鏡無浮水印輸出（免費 ${freeFilters} 款＋VIP ${vipFilters} 款）`;
+        }
+        if (vipPerksFrameItem) {
+          vipPerksFrameItem.textContent = `解鎖全部 ${totalFrames} 款拍點相框無浮水印輸出（免費 ${freeFrames} 款＋VIP ${vipFrames} 款）`;
+        }
       }
 
       function getCurrentPhoto() {
-        if (state.activeIndex < 0 || state.activeIndex >= state.photos.length) return null;
-        return state.photos[state.activeIndex];
+        return state.photos[state.activeIndex] || null;
       }
 
       function getAllPresets() {
@@ -2333,23 +2480,19 @@
       }
 
       /* =========================================================
-         7. IndexedDB for Local Custom .cube 3D LUTs
+         7. IndexedDB for Local .cube 3D LUT Persistence
          ========================================================= */
       function openLutDB() {
         return new Promise((resolve, reject) => {
-          try {
-            const req = indexedDB.open(IDB_NAME, 1);
-            req.onupgradeneeded = () => {
-              const db = req.result;
-              if (!db.objectStoreNames.contains(IDB_STORE)) {
-                db.createObjectStore(IDB_STORE, { keyPath: 'id' });
-              }
-            };
-            req.onsuccess = () => resolve(req.result);
-            req.onerror = () => reject(req.error);
-          } catch (err) {
-            reject(err);
-          }
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(IDB_STORE)) {
+              db.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
         });
       }
 
@@ -3363,12 +3506,20 @@
          ========================================================= */
       function updateCatScrollHints() {
         const maxScroll = catBar.scrollWidth - catBar.clientWidth;
-        if (maxScroll <= 2) {
+        const hasOverflow = maxScroll > 2;
+        catBarWrap.classList.toggle('no-overflow', !hasOverflow);
+        if (!hasOverflow) {
           catBarWrap.classList.remove('can-scroll-left', 'can-scroll-right');
+          catScrollLeftBtn.disabled = true;
+          catScrollRightBtn.disabled = true;
           return;
         }
-        catBarWrap.classList.toggle('can-scroll-left', catBar.scrollLeft > 4);
-        catBarWrap.classList.toggle('can-scroll-right', catBar.scrollLeft < maxScroll - 4);
+        const canLeft = catBar.scrollLeft > 4;
+        const canRight = catBar.scrollLeft < maxScroll - 4;
+        catBarWrap.classList.toggle('can-scroll-left', canLeft);
+        catBarWrap.classList.toggle('can-scroll-right', canRight);
+        catScrollLeftBtn.disabled = !canLeft;
+        catScrollRightBtn.disabled = !canRight;
       }
 
       function renderCategories() {
@@ -3405,6 +3556,9 @@
         });
 
         cubeBar.classList.toggle('visible', state.isVip);
+        if (controlPanel) {
+          controlPanel.classList.toggle('has-cube-bar', state.isVip && state.activeTab === 'filters');
+        }
         requestAnimationFrame(() => {
           if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
             activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -3492,6 +3646,7 @@
               showToast('請先選取照片再套用濾鏡');
               return;
             }
+            dismissPersistentToast();
             photo.presetId = p.id;
             syncIntensityUI();
             syncAdjustSlidersUI();
@@ -3550,6 +3705,7 @@
             onChange: (v) => {
               const photo = getCurrentPhoto();
               if (!photo) return;
+              dismissPersistentToast();
               const fState = getFilterState(photo, photo.presetId);
               fState[cfg.key] = v;
               valEl.textContent = v > 0 ? `+${v}` : String(v);
@@ -3567,6 +3723,7 @@
           label.addEventListener('dblclick', () => {
             const photo = getCurrentPhoto();
             if (!photo) return;
+            dismissPersistentToast();
             const fState = getFilterState(photo, photo.presetId);
             fState[cfg.key] = 0;
             ctrl.setValue(0);
@@ -3639,6 +3796,7 @@
 
           card.addEventListener('click', () => {
             if (!photo) return;
+            dismissPersistentToast();
             photo.frameId = fr.id;
             renderFrameGrid();
             renderPreview();
@@ -3749,10 +3907,12 @@
         });
 
         closeConfirmApplyAllModal();
-        showToast(`已套用至其他 ${otherCount} 張照片`, 6000, {
-          label: '復原',
-          onClick: undoApplyAll
-        });
+        showToast(
+          `已套用至其他 ${otherCount} 張照片`,
+          0,
+          { label: '復原', onClick: undoApplyAll },
+          { persistent: true }
+        );
       }
 
       function undoApplyAll() {
@@ -4131,6 +4291,9 @@
           paneFilters.classList.toggle('active', tab === 'filters');
           paneAdjust.classList.toggle('active', tab === 'adjust');
           paneFrames.classList.toggle('active', tab === 'frames');
+          if (controlPanel) {
+            controlPanel.classList.toggle('has-cube-bar', state.isVip && tab === 'filters');
+          }
         });
       });
 
@@ -4216,6 +4379,7 @@
       resetAdjustBtn.addEventListener('click', () => {
         const photo = getCurrentPhoto();
         if (!photo) return;
+        dismissPersistentToast();
         const fState = getFilterState(photo, photo.presetId);
         ADJUST_CONFIG.forEach(cfg => { fState[cfg.key] = 0; });
         syncAdjustSlidersUI();
@@ -4354,10 +4518,12 @@
          ========================================================= */
       async function init() {
         onboardingVersion.textContent = `拍點調色盤 ${APP_VERSION}`;
+        syncDynamicCatalogCounts();
 
         const resetIntensityToDefault = () => {
           const photo = getCurrentPhoto();
           if (!photo) return;
+          dismissPersistentToast();
           const p = findPreset(photo.presetId);
           const def = p.defaultIntensity != null ? p.defaultIntensity : 100;
           const fState = getFilterState(photo, photo.presetId);
@@ -4374,6 +4540,7 @@
           onChange: (v) => {
             const photo = getCurrentPhoto();
             if (!photo) return;
+            dismissPersistentToast();
             const fState = getFilterState(photo, photo.presetId);
             fState.intensity = v;
             syncIntensityUI();
@@ -4412,7 +4579,11 @@
         }, 70);
       }
 
-      window.addEventListener('load', init);
+      if (document.readyState === 'complete') {
+        init();
+      } else {
+        window.addEventListener('load', init);
+      }
     })();
   </script>
 </body>
